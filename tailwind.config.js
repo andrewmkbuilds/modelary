@@ -95,16 +95,36 @@ export default {
   				'0%, 100%': { transform: 'translateY(0)' },
   				'50%': { transform: 'translateY(-10px)' }
   			},
+  			'float-slow': {
+  				'0%, 100%': { transform: 'translateY(0)' },
+  				'50%': { transform: 'translateY(-14px)' }
+  			},
   			marquee: {
   				from: { transform: 'translateX(0)' },
   				to: { transform: 'translateX(-50%)' }
+  			},
+  			aurora: {
+  				'0%, 100%': { transform: 'translate3d(0, 0, 0) scale(1)', opacity: '0.55' },
+  				'50%': { transform: 'translate3d(6%, -4%, 0) scale(1.15)', opacity: '0.8' }
+  			},
+  			'aurora-slow': {
+  				'0%, 100%': { transform: 'translate3d(0, 0, 0) scale(1.05)', opacity: '0.45' },
+  				'50%': { transform: 'translate3d(-6%, 5%, 0) scale(0.92)', opacity: '0.7' }
+  			},
+  			pulseDot: {
+  				'0%, 100%': { opacity: '1', transform: 'scale(1)' },
+  				'50%': { opacity: '0.45', transform: 'scale(0.8)' }
   			}
   		},
   		animation: {
   			'accordion-down': 'accordion-down 0.2s ease-out',
   			'accordion-up': 'accordion-up 0.2s ease-out',
   			float: 'float 7s ease-in-out infinite',
-  			marquee: 'marquee 42s linear infinite'
+  			'float-slow': 'float-slow 9s ease-in-out infinite',
+  			marquee: 'marquee 42s linear infinite',
+  			aurora: 'aurora 16s ease-in-out infinite',
+  			'aurora-slow': 'aurora-slow 22s ease-in-out infinite',
+  			'pulse-dot': 'pulseDot 2.4s ease-in-out infinite'
   		}
   	}
   },

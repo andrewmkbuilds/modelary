@@ -2,6 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { Clock, Mail, MessageSquare } from "lucide-react";
 import PageHero from "@/components/site/PageHero";
 import Reveal from "@/components/site/Reveal";
+import SpotlightCard from "@/components/site/SpotlightCard";
 import ContactForm from "@/components/site/ContactForm";
 import { pageMeta, SUPPORT_EMAIL } from "@/lib/seo";
 
@@ -47,24 +48,27 @@ function ContactPage() {
           <>
             Tell us what you
             <br />
-            <span className="font-serif font-normal italic">collect.</span>
+            <span className="font-serif font-medium italic">collect.</span>
           </>
         }
         description="Questions about Modelary, feedback on the collection experience, or press enquiries. Send a message and it reaches the team building the app."
       />
 
-      <section className="bg-white py-14 sm:py-20">
+      <section className="relative overflow-hidden bg-white py-14 sm:py-20">
         <div className="shell grid gap-10 lg:grid-cols-12 lg:gap-14">
           <Reveal className="lg:col-span-7">
             <ContactForm />
           </Reveal>
 
           <Reveal delay={0.1} className="lg:col-span-5">
-            <div className="divide-y divide-hairline rounded-[20px] border border-hairline bg-studio/50">
+            <div className="space-y-4">
               {details.map((item) => (
-                <div key={item.label} className="flex gap-4 p-6">
-                  <span className="grid h-9 w-9 shrink-0 place-items-center rounded-[10px] bg-ice/70 text-navy">
-                    <item.icon className="h-[17px] w-[17px]" strokeWidth={1.7} />
+                <SpotlightCard
+                  key={item.label}
+                  className="group flex gap-4 rounded-[20px] border border-hairline bg-studio/60 p-6 transition-all duration-500 hover:-translate-y-1 hover:border-navy/15 hover:bg-white hover:shadow-card"
+                >
+                  <span className="grid h-10 w-10 shrink-0 place-items-center rounded-[12px] bg-ice text-navy transition-colors duration-300 group-hover:bg-tangerine">
+                    <item.icon className="h-[18px] w-[18px]" strokeWidth={1.7} />
                   </span>
                   <div>
                     <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-slateink">
@@ -73,18 +77,18 @@ function ContactPage() {
                     {item.href ? (
                       <a
                         href={item.href}
-                        className="mt-1 inline-block font-display text-[15.5px] font-semibold text-navy underline decoration-hairline underline-offset-2 hover:decoration-navy"
+                        className="mt-1 inline-block font-display text-[15.5px] font-bold text-navy underline decoration-hairline underline-offset-2 hover:decoration-navy"
                       >
                         {item.value}
                       </a>
                     ) : (
-                      <p className="mt-1 font-display text-[15.5px] font-semibold text-navy">
+                      <p className="mt-1 font-display text-[15.5px] font-bold text-navy">
                         {item.value}
                       </p>
                     )}
                     <p className="mt-1 text-[13px] leading-[1.6] text-slateink">{item.note}</p>
                   </div>
-                </div>
+                </SpotlightCard>
               ))}
             </div>
             <p className="mt-4 px-1 text-[12.5px] leading-[1.6] text-slateink">

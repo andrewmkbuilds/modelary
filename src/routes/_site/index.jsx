@@ -5,8 +5,8 @@ import Features from "@/components/home/Features";
 import FeaturePillars from "@/components/home/FeaturePillars";
 import HowItWorks from "@/components/home/HowItWorks";
 import Gallery from "@/components/home/Gallery";
-import Categories from "@/components/home/Categories";
-import Showcase from "@/components/home/Showcase";
+import CategoryExplorer from "@/components/home/CategoryExplorer";
+import InteractiveShowcase from "@/components/home/InteractiveShowcase";
 import Privacy from "@/components/home/Privacy";
 import Pricing from "@/components/home/Pricing";
 import FinalCta from "@/components/home/FinalCta";
@@ -32,8 +32,8 @@ function HomePage() {
       <FeaturePillars />
       <HowItWorks />
       <Gallery />
-      <Categories />
-      <Showcase />
+      <CategoryExplorer />
+      <InteractiveShowcase />
       <Privacy />
       <Pricing />
       <FinalCta />

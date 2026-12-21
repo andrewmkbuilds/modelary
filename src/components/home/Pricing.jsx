@@ -1,10 +1,12 @@
 import { Check } from "lucide-react";
 import Reveal from "@/components/site/Reveal";
+import SpotlightCard from "@/components/site/SpotlightCard";
 import DownloadButton from "@/components/site/DownloadButton";
 
 const plans = [
   {
     name: "Free",
+    badge: null,
     price: "Free",
     period: "to start",
     summary: "Everything you need to bring a small collection under control.",
@@ -20,7 +22,8 @@ const plans = [
     featured: false,
   },
   {
-    name: "Plus",
+    name: "Collector Pro",
+    badge: "Coming Soon",
     price: "Coming Soon",
     period: "",
     summary: "For collections that keep growing.",
@@ -31,64 +34,56 @@ const plans = [
       "Wishlist priorities and build logs",
       "Priority email support",
     ],
-    cta: "Notify me when Plus launches",
+    cta: "Notify me when Collector Pro launches",
     variant: "accent",
     featured: true,
-  },
-  {
-    name: "Lifetime",
-    price: "Coming Soon",
-    period: "",
-    summary: "Pay once and keep every Plus feature for good.",
-    features: [
-      "Everything in Plus",
-      "One payment, no subscription",
-      "Unlimited models and photographs",
-      "Priority email support",
-    ],
-    cta: "Notify me when Lifetime launches",
-    variant: "primary",
-    featured: false,
   },
 ];
 
 export default function Pricing() {
   return (
-    <section id="pricing" className="scroll-mt-24 border-t border-hairline bg-studio py-20 sm:py-28">
-      <div className="shell">
-        <Reveal className="mx-auto max-w-[42rem] text-center">
+    <section
+      id="pricing"
+      className="relative scroll-mt-24 overflow-hidden border-t border-hairline bg-studio py-20 sm:py-28"
+    >
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 grid-lines opacity-50 [mask-image:radial-gradient(ellipse_at_center,black,transparent_75%)]"
+      />
+      <div className="shell relative">
+        <Reveal className="mx-auto max-w-[44rem] text-center">
           <p className="eyebrow flex items-center justify-center gap-3">
             <span className="h-px w-8 bg-navy/25" />
             Pricing
             <span className="h-px w-8 bg-navy/25" />
           </p>
-          <h2 className="mt-5 font-display text-[clamp(2rem,3.8vw,3.3rem)] font-semibold leading-[1.02] tracking-[-0.035em] text-navy">
+          <h2 className="mt-5 font-display text-[clamp(2rem,3.8vw,3.3rem)] font-extrabold leading-[1.02] tracking-[-0.04em] text-navy">
             Free to Start. Paid Plans Coming Soon.
           </h2>
           <p className="mx-auto mt-5 max-w-[48ch] text-[16.5px] leading-[1.65] text-slateink">
-            Modelary is free to download and free to start. Paid extras are coming soon, and final
+            Modelary is free to download and free to start. Collector Pro is on its way, and final
             pricing will be confirmed before launch.
           </p>
         </Reveal>
 
-        <div className="mt-14 grid items-stretch gap-4 lg:grid-cols-3">
+        <div className="mx-auto mt-14 grid max-w-[920px] items-stretch gap-5 lg:grid-cols-2">
           {plans.map((plan, i) => (
-            <Reveal key={plan.name} delay={i * 0.08} className="h-full">
-              <article
-                className={`relative flex h-full flex-col rounded-[24px] p-7 sm:p-8 ${
+            <Reveal key={plan.name} delay={i * 0.1} className="h-full">
+              <SpotlightCard
+                className={`relative flex h-full flex-col rounded-[26px] p-7 transition-all duration-500 hover:-translate-y-1.5 sm:p-9 ${
                   plan.featured
-                    ? "bg-navy text-white shadow-lift"
-                    : "border border-hairline bg-white shadow-card"
+                    ? "spotlight-dark border border-white/10 bg-navy text-white shadow-lift"
+                    : "border border-hairline bg-white shadow-card hover:shadow-lift"
                 }`}
               >
-                {plan.featured && (
-                  <span className="absolute right-6 top-6 rounded-full bg-tangerine px-2.5 py-1 font-mono text-[9.5px] uppercase tracking-[0.14em] text-navy">
-                    Most popular
+                {plan.badge && (
+                  <span className="absolute right-6 top-6 rounded-full bg-tangerine px-2.5 py-1 font-mono text-[9.5px] font-medium uppercase tracking-[0.14em] text-navy">
+                    {plan.badge}
                   </span>
                 )}
 
                 <h3
-                  className={`font-display text-[19px] font-semibold tracking-[-0.02em] ${
+                  className={`font-display text-[20px] font-bold tracking-[-0.02em] ${
                     plan.featured ? "text-white" : "text-navy"
                   }`}
                 >
@@ -97,8 +92,8 @@ export default function Pricing() {
 
                 <div className="mt-5 flex min-h-[48px] items-baseline gap-2">
                   <span
-                    className={`font-display font-semibold leading-none tracking-[-0.04em] ${
-                      plan.price === "Coming Soon" ? "text-[30px] sm:text-[34px]" : "text-[46px]"
+                    className={`font-display font-extrabold leading-none tracking-[-0.04em] ${
+                      plan.price === "Coming Soon" ? "text-[32px] sm:text-[38px]" : "text-[48px]"
                     } ${plan.featured ? "text-white" : "text-navy"}`}
                   >
                     {plan.price}
@@ -142,16 +137,21 @@ export default function Pricing() {
                 </ul>
 
                 <div className="mt-8 pt-2">
-                  <DownloadButton variant={plan.variant} label={plan.cta} className="w-full" />
+                  <DownloadButton
+                    variant={plan.variant}
+                    label={plan.cta}
+                    className="w-full"
+                    magnetic
+                  />
                 </div>
-              </article>
+              </SpotlightCard>
             </Reveal>
           ))}
         </div>
 
-        <Reveal delay={0.1} className="mt-8 text-center">
+        <Reveal delay={0.12} className="mt-8 text-center">
           <p className="mx-auto max-w-[62ch] text-[13px] leading-[1.7] text-slateink">
-            Paid plans are coming soon. Final pricing and plan details will be confirmed before
+            Collector Pro is coming soon. Final pricing and plan details will be confirmed before
             launch, and the free plan is free to use. Questions? Email{" "}
             <a
               href="mailto:support@modelary.xyz"

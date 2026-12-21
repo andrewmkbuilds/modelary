@@ -2,7 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { ImagePlus } from "lucide-react";
 import PageHero from "@/components/site/PageHero";
 import Reveal from "@/components/site/Reveal";
-import CommunityGalleryGrid from "@/components/gallery/CommunityGalleryGrid";
+import GalleryExplorer from "@/components/gallery/GalleryExplorer";
 import { listGalleryPhotos } from "@/lib/server-fns";
 import { pageMeta, SUPPORT_EMAIL } from "@/lib/seo";
 
@@ -31,7 +31,7 @@ function GalleryPage() {
           <>
             From collectors'
             <br />
-            <span className="font-serif font-normal italic">shelves.</span>
+            <span className="font-serif font-medium italic">shelves.</span>
           </>
         }
         description="Diecast cars, aircraft and more, photographed and shared to show Modelary in action. Every model here could sit in your own library with its own record."
@@ -45,7 +45,7 @@ function GalleryPage() {
                 <span className="grid h-12 w-12 place-items-center rounded-full bg-ice text-navy">
                   <ImagePlus className="h-5 w-5" />
                 </span>
-                <h2 className="mt-5 font-display text-[22px] font-semibold tracking-[-0.025em] text-navy">
+                <h2 className="mt-5 font-display text-[22px] font-extrabold tracking-[-0.025em] text-navy">
                   The gallery is just getting started
                 </h2>
                 <p className="mt-2 text-[14.5px] leading-[1.65] text-slateink">
@@ -54,7 +54,7 @@ function GalleryPage() {
                 </p>
                 <a
                   href={mailto}
-                  className="mt-6 inline-flex items-center justify-center rounded-[10px] bg-navy px-5 py-3 font-display text-[14.5px] font-medium text-white transition-opacity hover:opacity-90"
+                  className="mt-6 inline-flex items-center justify-center rounded-[10px] bg-navy px-5 py-3 font-display text-[14.5px] font-bold text-white transition-opacity hover:opacity-90"
                 >
                   Email a photo to {SUPPORT_EMAIL}
                 </a>
@@ -62,12 +62,12 @@ function GalleryPage() {
             </Reveal>
           ) : (
             <>
-              <CommunityGalleryGrid photos={photos} />
+              <GalleryExplorer photos={photos} />
 
               <Reveal delay={0.1}>
-                <div className="mt-12 flex flex-col items-start justify-between gap-5 rounded-[22px] border border-hairline bg-studio p-6 sm:flex-row sm:items-center sm:p-8">
+                <div className="mt-12 flex flex-col items-start justify-between gap-5 rounded-[24px] border border-hairline bg-studio p-6 sm:flex-row sm:items-center sm:p-8">
                   <div>
-                    <h2 className="font-display text-[20px] font-semibold tracking-[-0.025em] text-navy">
+                    <h2 className="font-display text-[20px] font-extrabold tracking-[-0.025em] text-navy">
                       Have a model to share?
                     </h2>
                     <p className="mt-1.5 max-w-[52ch] text-[14px] leading-[1.65] text-slateink">
@@ -77,7 +77,7 @@ function GalleryPage() {
                   </div>
                   <a
                     href={mailto}
-                    className="inline-flex shrink-0 items-center justify-center rounded-[10px] bg-navy px-5 py-3 font-display text-[14.5px] font-medium text-white transition-opacity hover:opacity-90"
+                    className="inline-flex shrink-0 items-center justify-center rounded-[10px] bg-navy px-5 py-3 font-display text-[14.5px] font-bold text-white transition-all duration-300 hover:-translate-y-0.5 hover:opacity-90"
                   >
                     Email {SUPPORT_EMAIL}
                   </a>
