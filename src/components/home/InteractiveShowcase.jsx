@@ -104,7 +104,6 @@ export default function InteractiveShowcase() {
               <div
                 role="tablist"
                 aria-label="App screens"
-                aria-orientation="vertical"
                 onKeyDown={onTabKeyDown}
                 className="mt-8 flex gap-2 overflow-x-auto pb-2 no-scrollbar lg:flex-col lg:overflow-visible lg:pb-0"
               >
@@ -175,18 +174,18 @@ export default function InteractiveShowcase() {
                 />
                 <div className="relative [perspective:1400px]">
                   <motion.div
-                    animate={reduce ? undefined : { rotateY: -6, rotateX: 2 }}
-                    transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
+                    animate={{ rotateY: -6, rotateX: 2 }}
+                    transition={{ duration: reduce ? 0 : 0.8, ease: [0.22, 1, 0.36, 1] }}
                     className="relative"
                   >
                     <PhoneFrame className="w-[248px] sm:w-[290px]">
                       <AnimatePresence mode="wait" initial={false}>
                         <motion.div
                           key={current.id}
-                          initial={reduce ? false : { opacity: 0, x: 22 }}
-                          animate={reduce ? undefined : { opacity: 1, x: 0 }}
-                          exit={reduce ? undefined : { opacity: 0, x: -22 }}
-                          transition={{ duration: 0.32, ease: [0.22, 1, 0.36, 1] }}
+                          initial={{ opacity: 0, x: 22 }}
+                          animate={{ opacity: 1, x: 0 }}
+                          exit={{ opacity: 0, x: -22 }}
+                          transition={{ duration: reduce ? 0 : 0.32, ease: [0.22, 1, 0.36, 1] }}
                           className="h-full w-full"
                         >
                           {current.screen}

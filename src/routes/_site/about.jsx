@@ -1,4 +1,4 @@
-import { useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import { createFileRoute } from "@tanstack/react-router";
 import { motion, useReducedMotion, useScroll, useTransform } from "framer-motion";
 import { Image } from "@/components/ui/image";
@@ -48,12 +48,15 @@ const beliefs = [
 
 function AboutPage() {
   const reduce = useReducedMotion();
+  const [mounted, setMounted] = useState(false);
   const imageRef = useRef(null);
   const { scrollYProgress } = useScroll({
     target: imageRef,
     offset: ["start end", "end start"],
   });
   const imageY = useTransform(scrollYProgress, [0, 1], ["-6%", "6%"]);
+
+  useEffect(() => setMounted(true), []);
 
   return (
     <>
@@ -77,7 +80,7 @@ function AboutPage() {
               className="relative aspect-[4/3] overflow-hidden rounded-[28px] bg-studio shadow-lift sm:aspect-[16/7]"
             >
               <motion.div
-                style={reduce ? undefined : { y: imageY }}
+                style={mounted && !reduce ? { y: imageY } : undefined}
                 className="absolute inset-[-8%]"
               >
                 <Image

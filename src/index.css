@@ -154,12 +154,6 @@
   }
 
   /* Brand gradient text (official palette only) */
-  .text-gradient-navy {
-    background-image: linear-gradient(105deg, #12234a 0%, #2c4677 55%, #ff8a1f 130%);
-    -webkit-background-clip: text;
-    background-clip: text;
-    color: transparent;
-  }
   .text-gradient-light {
     background-image: linear-gradient(105deg, #ffffff 0%, #d6e8f7 55%, #ff8a1f 130%);
     -webkit-background-clip: text;

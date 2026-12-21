@@ -8,7 +8,6 @@ import {
   DialogDescription,
 } from "@/components/ui/dialog";
 import { Image } from "@/components/ui/image";
-import { cn } from "@/lib/utils";
 
 export default function Lightbox({ photos, index, onClose, onIndexChange }) {
   const open = index !== null && index >= 0;

@@ -1,4 +1,4 @@
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import {
   AnimatePresence,
   motion,
@@ -43,6 +43,7 @@ const ticker = [
 
 export default function Hero() {
   const [active, setActive] = useState("home");
+  const [mounted, setMounted] = useState(false);
   const reduce = useReducedMotion();
   const sectionRef = useRef(null);
   const visualRef = useRef(null);
@@ -64,10 +65,16 @@ export default function Hero() {
   });
   const glowY = useTransform(scrollYProgress, [0, 1], [0, -60]);
 
+  useEffect(() => setMounted(true), []);
+
   const rise = (delay) => ({
-    initial: reduce ? false : { opacity: 0, y: 24 },
-    animate: reduce ? undefined : { opacity: 1, y: 0 },
-    transition: { duration: 0.85, delay, ease: [0.22, 1, 0.36, 1] },
+    initial: { opacity: 0, y: 24 },
+    animate: { opacity: 1, y: 0 },
+    transition: {
+      duration: reduce ? 0 : 0.85,
+      delay: reduce ? 0 : delay,
+      ease: [0.22, 1, 0.36, 1],
+    },
   });
 
   function onPointerMove(event) {
@@ -92,7 +99,7 @@ export default function Hero() {
       className="relative overflow-hidden"
     >
       <div aria-hidden="true" className="pointer-events-none absolute inset-0">
-        <motion.div style={reduce ? undefined : { y: glowY }} className="absolute inset-0">
+        <motion.div style={mounted && !reduce ? { y: glowY } : undefined} className="absolute inset-0">
           <div className="absolute -left-32 -top-20 h-[520px] w-[520px] rounded-full bg-ice/70 blur-[130px] animate-aurora" />
           <div className="absolute right-[-8%] top-1/4 h-[420px] w-[420px] rounded-full bg-ice/40 blur-[120px] animate-aurora-slow" />
           <div className="absolute bottom-[-12%] left-1/3 h-[320px] w-[320px] rounded-full bg-tangerine/10 blur-[120px]" />
@@ -162,12 +169,12 @@ export default function Hero() {
 
           <div ref={visualRef} className="lg:col-span-6 xl:col-span-7">
             <motion.div
-              initial={reduce ? false : { opacity: 0, scale: 0.97 }}
-              animate={reduce ? undefined : { opacity: 1, scale: 1 }}
-              transition={{ duration: 1.05, ease: [0.22, 1, 0.36, 1] }}
+              initial={{ opacity: 0, scale: 0.97 }}
+              animate={{ opacity: 1, scale: 1 }}
+              transition={{ duration: reduce ? 0 : 1.05, ease: [0.22, 1, 0.36, 1] }}
               className="relative [perspective:1400px]"
             >
-              <motion.div style={reduce ? undefined : { x: bgX, y: bgY }}>
+              <motion.div style={mounted && !reduce ? { x: bgX, y: bgY } : undefined}>
                 <div className="relative overflow-hidden rounded-[32px] bg-navy shadow-lift">
                   <div className="relative aspect-[5/6] w-full sm:aspect-[6/5] lg:aspect-[5/5.3]">
                     <Image
@@ -191,17 +198,17 @@ export default function Hero() {
               </motion.div>
 
               <motion.div
-                style={reduce ? undefined : { x: phoneX, y: phoneY }}
+                style={mounted && !reduce ? { x: phoneX, y: phoneY } : undefined}
                 className="absolute -bottom-10 left-2 sm:left-8"
               >
                 <PhoneFrame className="w-[148px] sm:w-[180px]">
                   <AnimatePresence mode="wait" initial={false}>
                     <motion.div
                       key={active}
-                      initial={reduce ? false : { opacity: 0, y: 10 }}
-                      animate={reduce ? undefined : { opacity: 1, y: 0 }}
-                      exit={reduce ? undefined : { opacity: 0, y: -10 }}
-                      transition={{ duration: 0.28, ease: "easeOut" }}
+                      initial={{ opacity: 0, y: 10 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      exit={{ opacity: 0, y: -10 }}
+                      transition={{ duration: reduce ? 0 : 0.28, ease: "easeOut" }}
                       className="h-full w-full"
                     >
                       {activeDemo.screen}
@@ -211,7 +218,7 @@ export default function Hero() {
               </motion.div>
 
               <motion.div
-                style={reduce ? undefined : { x: chipX, y: chipY }}
+                style={mounted && !reduce ? { x: chipX, y: chipY } : undefined}
                 className="absolute -right-2 bottom-28 hidden rounded-2xl border border-hairline bg-white/90 px-4 py-3 shadow-card backdrop-blur-md sm:block"
               >
                 <p className="font-mono text-[9.5px] uppercase tracking-[0.16em] text-slateink">

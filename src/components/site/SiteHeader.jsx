@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import { Link, useRouterState } from "@tanstack/react-router";
 import { motion } from "framer-motion";
 import { Menu } from "lucide-react";
@@ -28,6 +28,8 @@ export default function SiteHeader() {
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
+
+  const closeMenu = useCallback(() => setMenuOpen(false), []);
 
   useEffect(() => {
     setMenuOpen(false);
@@ -101,12 +103,7 @@ export default function SiteHeader() {
           </div>
         </div>
       </header>
-      <MobileMenu
-        open={menuOpen}
-        onClose={() => setMenuOpen(false)}
-        links={links}
-        isActive={isActive}
-      />
+      <MobileMenu open={menuOpen} onClose={closeMenu} links={links} isActive={isActive} />
     </>
   );
 }
