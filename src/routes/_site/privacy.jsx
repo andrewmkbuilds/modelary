@@ -28,6 +28,7 @@ const sections = [
       "Account details such as your name and email address.",
       "Collection records you create, including model names, manufacturers, product codes, scales, editions, condition, purchase information, notes and tags.",
       "Photographs you upload to your records.",
+      "Photographs and details you share for the community gallery, including any credit name you provide.",
       "Wishlist entries and build log entries.",
       "Messages you send us through the contact form.",
     ],
@@ -37,7 +38,7 @@ const sections = [
     title: "Information collected automatically",
     body: [
       "When you use the app or this website we may collect limited technical information needed to operate the service, such as device type, operating system version, app version, crash reports and basic usage events.",
-      "This website does not use third-party analytics or advertising trackers.",
+      "We do not use advertising trackers. Basic technical and usage information may be collected by our hosting platform to operate and secure the service.",
     ],
   },
   {
@@ -61,7 +62,14 @@ const sections = [
   {
     title: "Photographs",
     body: [
-      "Photographs you upload are stored so they can be shown back to you in your records. They are not used for advertising and are not shared with other collectors.",
+      "Photographs you upload to your collection are stored so they can be shown back to you in your records. They are not used for advertising and are not shared with other collectors.",
+    ],
+  },
+  {
+    title: "Community gallery",
+    body: [
+      "Photos in the community gallery are public. They are displayed on this website together with the title, model details and any credit name supplied, and can be seen by anyone.",
+      `Only submit photos you own or have permission to share. We may remove a gallery photo at any time, and you can ask us to remove one by emailing ${SUPPORT_EMAIL}.`,
     ],
   },
   {

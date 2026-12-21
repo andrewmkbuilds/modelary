@@ -3,6 +3,7 @@ import { AnimatePresence, motion } from "framer-motion";
 import { Link } from "@tanstack/react-router";
 import { X } from "lucide-react";
 import DownloadButton from "@/components/site/DownloadButton";
+import Wordmark from "@/components/site/Wordmark";
 
 export default function MobileMenu({ open, onClose, links }) {
   useEffect(() => {
@@ -36,7 +37,7 @@ export default function MobileMenu({ open, onClose, links }) {
             className="absolute inset-x-3 top-3 rounded-2xl border border-hairline bg-white p-5 shadow-lift"
           >
             <div className="flex items-center justify-between">
-              <span className="eyebrow">Menu</span>
+              <Wordmark className="h-7" />
               <button
                 onClick={onClose}
                 aria-label="Close menu"

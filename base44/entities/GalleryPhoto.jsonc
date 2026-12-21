@@ -1,0 +1,87 @@
+{
+  "name": "GalleryPhoto",
+  "type": "object",
+  "properties": {
+    "title": {
+      "type": "string",
+      "maxLength": 80,
+      "description": "Short title shown on the gallery card."
+    },
+    "model_name": {
+      "type": "string",
+      "maxLength": 80,
+      "description": "The model shown in the photo."
+    },
+    "category": {
+      "type": "string",
+      "enum": [
+        "Diecast Cars",
+        "Aircraft",
+        "Motorcycles",
+        "Ships",
+        "Military Models",
+        "Model Trains",
+        "Model Kits",
+        "Other"
+      ],
+      "default": "Diecast Cars",
+      "enumColors": [
+        "blue",
+        "purple",
+        "pink",
+        "green",
+        "yellow",
+        "orange",
+        "red",
+        "gray"
+      ],
+      "description": "Which collectible category the photo belongs to."
+    },
+    "scale": {
+      "type": "string",
+      "maxLength": 20,
+      "description": "Model scale, for example 1:18."
+    },
+    "condition": {
+      "type": "string",
+      "maxLength": 40,
+      "description": "Condition or packaging note, for example Mint in box."
+    },
+    "description": {
+      "type": "string",
+      "maxLength": 400,
+      "description": "Optional caption shown under the photo."
+    },
+    "credit": {
+      "type": "string",
+      "maxLength": 80,
+      "description": "Photographer or collection credit."
+    },
+    "image_url": {
+      "type": "string",
+      "description": "Public URL of the uploaded photo."
+    }
+  },
+  "required": [
+    "title",
+    "image_url"
+  ],
+  "rls": {
+    "read": {},
+    "create": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}

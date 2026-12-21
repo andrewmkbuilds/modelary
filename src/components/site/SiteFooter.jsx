@@ -9,7 +9,7 @@ const columns = [
       { label: "Features", to: "/features" },
       { label: "Pricing", to: "/", hash: "pricing" },
       { label: "How It Works", to: "/", hash: "how-it-works" },
-      { label: "Gallery", to: "/", hash: "gallery" },
+      { label: "Gallery", to: "/gallery" },
       { label: "Download", to: "/", hash: "download" },
     ],
   },

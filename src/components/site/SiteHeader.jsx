@@ -8,6 +8,7 @@ import { cn } from "@/lib/utils";
 
 const links = [
   { label: "Features", to: "/features" },
+  { label: "Gallery", to: "/gallery" },
   { label: "Pricing", to: "/", hash: "pricing" },
   { label: "How It Works", to: "/", hash: "how-it-works" },
   { label: "About", to: "/about" },

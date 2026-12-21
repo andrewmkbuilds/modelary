@@ -5,8 +5,8 @@ import DownloadButton from "@/components/site/DownloadButton";
 const plans = [
   {
     name: "Free",
-    price: "$0",
-    period: "forever",
+    price: "Free",
+    period: "to start",
     summary: "Everything you need to bring a small collection under control.",
     features: [
       "Up to 50 models in your library",
@@ -21,9 +21,8 @@ const plans = [
   },
   {
     name: "Plus",
-    price: "$4.99",
-    period: "per month",
-    alt: "or $39.99 per year, save 33%",
+    price: "Coming Soon",
+    period: "",
     summary: "For collections that keep growing.",
     features: [
       "Unlimited models",
@@ -32,14 +31,14 @@ const plans = [
       "Wishlist priorities and build logs",
       "Priority email support",
     ],
-    cta: "Choose Plus at launch",
+    cta: "Notify me when Plus launches",
     variant: "accent",
     featured: true,
   },
   {
     name: "Lifetime",
-    price: "$79.99",
-    period: "one-time",
+    price: "Coming Soon",
+    period: "",
     summary: "Pay once and keep every Plus feature for good.",
     features: [
       "Everything in Plus",
@@ -47,7 +46,7 @@ const plans = [
       "Unlimited models and photographs",
       "Priority email support",
     ],
-    cta: "Choose Lifetime at launch",
+    cta: "Notify me when Lifetime launches",
     variant: "primary",
     featured: false,
   },
@@ -64,11 +63,11 @@ export default function Pricing() {
             <span className="h-px w-8 bg-navy/25" />
           </p>
           <h2 className="mt-5 font-display text-[clamp(2rem,3.8vw,3.3rem)] font-semibold leading-[1.02] tracking-[-0.035em] text-navy">
-            Free to Start. Pay Only When You Grow.
+            Free to Start. Paid Plans Coming Soon.
           </h2>
           <p className="mx-auto mt-5 max-w-[48ch] text-[16.5px] leading-[1.65] text-slateink">
-            Modelary is free to download and free to use. Paid extras are optional and simply give
-            larger collections more room.
+            Modelary is free to download and free to start. Paid extras are coming soon, and final
+            pricing will be confirmed before launch.
           </p>
         </Reveal>
 
@@ -96,25 +95,22 @@ export default function Pricing() {
                   {plan.name}
                 </h3>
 
-                <div className="mt-5 flex items-baseline gap-2">
+                <div className="mt-5 flex min-h-[48px] items-baseline gap-2">
                   <span
-                    className={`font-display text-[46px] font-semibold leading-none tracking-[-0.04em] ${
-                      plan.featured ? "text-white" : "text-navy"
-                    }`}
+                    className={`font-display font-semibold leading-none tracking-[-0.04em] ${
+                      plan.price === "Coming Soon" ? "text-[30px] sm:text-[34px]" : "text-[46px]"
+                    } ${plan.featured ? "text-white" : "text-navy"}`}
                   >
                     {plan.price}
                   </span>
-                  <span className={`text-[14px] ${plan.featured ? "text-white/70" : "text-slateink"}`}>
-                    {plan.period}
-                  </span>
+                  {plan.period && (
+                    <span
+                      className={`text-[14px] ${plan.featured ? "text-white/70" : "text-slateink"}`}
+                    >
+                      {plan.period}
+                    </span>
+                  )}
                 </div>
-                <p
-                  className={`mt-1 min-h-[20px] text-[12.5px] ${
-                    plan.featured ? "text-ice" : "text-slateink"
-                  }`}
-                >
-                  {plan.alt ?? ""}
-                </p>
 
                 <p
                   className={`mt-4 text-[14.5px] leading-[1.6] ${
@@ -155,8 +151,8 @@ export default function Pricing() {
 
         <Reveal delay={0.1} className="mt-8 text-center">
           <p className="mx-auto max-w-[62ch] text-[13px] leading-[1.7] text-slateink">
-            Prices in USD. Paid extras are optional and never required to use the free plan. Final
-            pricing is shown in the App Store and Google Play before any purchase. Questions? Email{" "}
+            Paid plans are coming soon. Final pricing and plan details will be confirmed before
+            launch, and the free plan is free to use. Questions? Email{" "}
             <a
               href="mailto:support@modelary.xyz"
               className="font-medium text-navy underline decoration-hairline underline-offset-2 hover:decoration-navy"

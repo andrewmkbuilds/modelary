@@ -35,6 +35,7 @@ const sections = [
     title: "Your content",
     body: [
       "You keep ownership of the collection records, notes and photographs you add to Modelary. You grant us the limited permission needed to store, process and display that content back to you.",
+      `If you submit a photo to the community gallery, you confirm you own it or have permission to share it, and you grant Modelary a non-exclusive, royalty-free licence to display it publicly on this website. You can ask us to remove it at any time by emailing ${SUPPORT_EMAIL}.`,
       "You are responsible for the content you upload and for having the right to upload it.",
     ],
   },
@@ -57,7 +58,7 @@ const sections = [
   {
     title: "Subscriptions and paid features",
     body: [
-      "Modelary may offer optional paid features. Where paid features are offered, prices, billing periods and renewal terms will be shown before you purchase, and app store purchase terms may also apply.",
+      "Modelary may offer optional paid features. Paid plans are not yet available; prices, billing periods and renewal terms will be shown before any purchase, and app store purchase terms may also apply.",
       "You can cancel a subscription at any time through the store where you purchased it.",
     ],
   },
