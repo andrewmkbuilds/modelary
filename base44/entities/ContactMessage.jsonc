@@ -1,0 +1,84 @@
+{
+  "name": "ContactMessage",
+  "type": "object",
+  "properties": {
+    "name": {
+      "type": "string",
+      "maxLength": 80,
+      "description": "Name supplied by the visitor. Empty for launch-list signups."
+    },
+    "email": {
+      "type": "string",
+      "format": "email",
+      "maxLength": 140,
+      "description": "Reply-to email address supplied by the visitor."
+    },
+    "topic": {
+      "type": "string",
+      "enum": [
+        "General",
+        "Launch notification",
+        "Support",
+        "Press"
+      ],
+      "default": "General",
+      "enumColors": [
+        "blue",
+        "purple",
+        "green",
+        "pink"
+      ],
+      "description": "Why the visitor got in touch."
+    },
+    "message": {
+      "type": "string",
+      "maxLength": 2000,
+      "description": "The message body."
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "new",
+        "read",
+        "replied"
+      ],
+      "default": "new",
+      "enumColors": [
+        "yellow",
+        "blue",
+        "green"
+      ],
+      "description": "Where the message stands in the team's inbox."
+    }
+  },
+  "required": [
+    "email",
+    "topic",
+    "message"
+  ],
+  "rls": {
+    "create": {},
+    "read": {
+      "$or": [
+        {
+          "created_by_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}
